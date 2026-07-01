@@ -1,0 +1,113 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif; background: #f0f2f5; min-height: 100vh; display: flex; }
+body { margin: 0; }
+
+/* ========== 侧边栏 ========== */
+.sidebar { width: 0; background: #1e293b; color: #e2e8f0; display: flex; flex-direction: column; overflow: hidden; transition: width 0.3s ease; flex-shrink: 0; }
+.sidebar.open { width: 280px; }
+.sidebar-header { padding: 20px 16px 12px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #334155; }
+.sidebar-header h2 { font-size: 16px; font-weight: 600; }
+.sidebar-header .icon-btn { color: #94a3b8; background: none; border: none; cursor: pointer; padding: 4px; border-radius: 4px; }
+.sidebar-header .icon-btn:hover { background: #334155; }
+.sidebar-header .icon-btn svg { width: 18px; height: 18px; }
+
+.session-list { flex: 1; overflow-y: auto; padding: 8px 0; }
+.session-item { padding: 12px 16px; cursor: pointer; border-bottom: 1px solid #334155; transition: background 0.2s; }
+.session-item:hover { background: #334155; }
+.session-title { font-size: 13px; font-weight: 500; margin-bottom: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.session-count { font-size: 11px; color: #94a3b8; }
+
+.login-form { padding: 16px; border-top: 1px solid #334155; margin-top: auto; }
+.login-form h3 { font-size: 14px; margin-bottom: 10px; }
+.login-form input { width: 100%; padding: 8px 12px; background: #334155; border: 1px solid #475569; border-radius: 6px; color: #e2e8f0; font-size: 13px; margin-bottom: 8px; }
+.login-form button { width: 100%; padding: 8px; background: #3b82f6; color: #fff; border: none; border-radius: 6px; cursor: pointer; font-size: 13px; }
+.login-form button:hover { background: #2563eb; }
+
+/* ========== 主聊天区 ========== */
+.chat-container { flex: 1; display: flex; flex-direction: column; max-width: 900px; margin: 20px auto; background: #ffffff; border-radius: 16px; box-shadow: 0 4px 24px rgba(0,0,0,0.08); overflow: hidden; height: calc(100vh - 40px); }
+
+/* ========== Markdown 渲染 ========== */
+.markdown-body { line-height: 1.72; font-size: 14px; }
+.markdown-body p { margin-bottom: 8px; }
+.markdown-body h1, .markdown-body h2, .markdown-body h3, .markdown-body h4 { margin: 12px 0 6px; font-weight: 600; color: #1e293b; }
+.markdown-body h1 { font-size: 1.5em; }
+.markdown-body h2 { font-size: 1.3em; }
+.markdown-body h3 { font-size: 1.15em; }
+.markdown-body ul, .markdown-body ol { padding-left: 20px; margin-bottom: 8px; }
+.markdown-body li { margin-bottom: 4px; }
+.markdown-body table { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 13px; }
+.markdown-body table th, .markdown-body table td { border: 1px solid #e2e8f0; padding: 8px 12px; text-align: left; }
+.markdown-body table th { background: #f8fafc; font-weight: 600; }
+.markdown-body pre { background: #1e293b; color: #e2e8f0; border-radius: 8px; padding: 14px; overflow-x: auto; margin: 10px 0; font-size: 13px; line-height: 1.5; }
+.markdown-body code { background: #f1f5f9; color: #e11d48; padding: 2px 6px; border-radius: 4px; font-size: 0.9em; }
+.markdown-body pre code { background: none; color: #e2e8f0; padding: 0; }
+.markdown-body blockquote { border-left: 3px solid #3b82f6; padding-left: 14px; color: #64748b; margin: 10px 0; }
+.markdown-body a { color: #3b82f6; text-decoration: none; }
+.markdown-body a:hover { text-decoration: underline; }
+.markdown-body hr { border: 0; border-top: 1px solid #e2e8f0; margin: 16px 0; }
+.markdown-body img { max-width: 100%; border-radius: 8px; }
+
+/* ========== 打字机光标动画 ========== */
+.typing-cursor { display: inline-block; width: 2px; height: 1em; background: #3b82f6; vertical-align: text-bottom; animation: blink 1s step-end infinite; margin-left: 2px; }
+@keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+
+/* ========== 头部 ========== */
+.chat-header { display: flex; align-items: center; justify-content: space-between; padding: 16px 20px; border-bottom: 1px solid #e2e8f0; background: #fff; }
+.header-content { display: flex; align-items: center; gap: 12px; }
+.header-content .icon-btn { background: none; border: none; cursor: pointer; padding: 4px; border-radius: 6px; color: #64748b; display: none; }
+.header-content .icon-btn svg { width: 22px; height: 22px; }
+
+.avatar { width: 40px; height: 40px; background: #3b82f6; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+.avatar svg { width: 24px; height: 24px; color: #fff; }
+.header-info h1 { font-size: 17px; font-weight: 600; color: #1e293b; }
+.status { font-size: 12px; color: #22c55e; display: flex; align-items: center; gap: 4px; }
+.status::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+
+.header-actions { display: flex; gap: 8px; }
+.icon-btn { width: 36px; height: 36px; border-radius: 8px; border: none; background: #f1f5f9; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: background 0.15s; }
+.icon-btn:hover { background: #e2e8f0; }
+.icon-btn svg { width: 18px; height: 18px; color: #64748b; }
+
+/* ========== 消息区 ========== */
+.chat-messages { flex: 1; overflow-y: auto; padding: 20px; display: flex; flex-direction: column; gap: 16px; scroll-behavior: smooth; }
+.message { display: flex; align-items: flex-start; gap: 10px; max-width: 80%; animation: fadeIn 0.3s ease; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+.message.user { align-self: flex-end; flex-direction: row-reverse; }
+.message-avatar { width: 34px; height: 34px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.message.user .message-avatar { background: #f97316; }
+.message.user .message-avatar svg { color: #fff; width: 20px; height: 20px; }
+.message.assistant .message-avatar { background: #3b82f6; }
+.message.assistant .message-avatar svg { color: #fff; width: 20px; height: 20px; }
+
+.message-content { background: #f1f5f9; border-radius: 12px; padding: 12px 16px; font-size: 14px; color: #334155; word-break: break-word; }
+.message.user .message-content { background: #3b82f6; color: #fff; }
+.message-time { font-size: 11px; color: #94a3b8; margin-top: 4px; }
+
+/* ========== 快捷问题 ========== */
+.quick-questions { display: flex; gap: 8px; padding: 12px 20px; flex-wrap: wrap; border-top: 1px solid #f1f5f9; }
+.quick-btn { font-size: 12px; padding: 6px 14px; background: #f1f5f9; border: 1px solid #e2e8f0; border-radius: 16px; cursor: pointer; transition: all 0.15s; color: #64748b; }
+.quick-btn:hover { background: #3b82f6; color: #fff; border-color: #3b82f6; }
+
+/* ========== 输入区 ========== */
+.chat-input-area { padding: 12px 20px 20px; border-top: 1px solid #e2e8f0; }
+.input-wrapper { display: flex; gap: 10px; align-items: flex-end; background: #f8fafc; border-radius: 12px; padding: 8px 12px; border: 1px solid #e2e8f0; transition: border-color 0.15s; }
+.input-wrapper:focus-within { border-color: #3b82f6; }
+.input-wrapper textarea { flex: 1; border: none; outline: none; resize: none; background: transparent; font-size: 14px; line-height: 1.5; color: #1e293b; font-family: inherit; max-height: 120px; }
+.send-btn { width: 40px; height: 40px; border-radius: 10px; border: none; background: #3b82f6; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: background 0.15s; flex-shrink: 0; }
+.send-btn:hover { background: #2563eb; }
+.send-btn:disabled { background: #94a3b8; cursor: not-allowed; }
+.send-btn svg { width: 20px; height: 20px; color: #fff; }
+
+/* ========== 打字指示器 ========== */
+.typing-indicator { display: flex; gap: 4px; padding: 8px 40px; align-items: center; }
+.typing-dot { width: 7px; height: 7px; border-radius: 50%; background: #94a3b8; animation: typingBounce 1.4s ease-in-out infinite; }
+.typing-dot:nth-child(2) { animation-delay: 0.2s; }
+.typing-dot:nth-child(3) { animation-delay: 0.4s; }
+@keyframes typingBounce { 0%,60%,100% { transform: translateY(0); } 30% { transform: translateY(-8px); } }
+
+/* ========== 响应式 ========== */
+@media (max-width: 768px) {
+    .chat-container { margin: 0; border-radius: 0; height: 100vh; }
+    .message { max-width: 90%; }
+    .header-content .icon-btn { display: flex; }
+}
